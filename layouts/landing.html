@@ -1,0 +1,13 @@
+{{- /* A section shown as its own text only, without a list of its pages: for landing
+       pages such as /resources/ that link to their pages by hand. Set layout: landing
+       in the section's _index.md. */ -}}
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" .Params.image "title" .Title "subtitle" .Params.subtitle) }}
+{{ end }}
+{{ define "mainClass" }}container with-toc{{ end }}
+{{ define "main" }}
+<article class="prose">
+  {{ .Content }}
+</article>
+{{ partial "toc.html" . }}
+{{ end }}

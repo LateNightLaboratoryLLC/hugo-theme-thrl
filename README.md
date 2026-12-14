@@ -69,6 +69,11 @@ theme = "hugo-theme-thrl"
 
   [params.adsense]
     client = "ca-pub-0000000000000000"
+
+  [params.algolia]                   # search page; searchKey is the public search-only key
+    appId = "APPID"
+    indexName = "my_index"
+    searchKey = "search-only-key"
 ```
 
 Google Analytics uses Hugo's `[services.googleAnalytics] id`. Analytics and AdSense load only in production builds.
@@ -89,6 +94,14 @@ Front matter the theme reads:
 | `robotsdisallow` | `true` adds `noindex` and leaves the page out of the sitemap |
 
 Posts are the pages in `mainSections`; they use `layouts/post/single.html` when the section is named `post`.
+
+### Special pages
+
+| Page | How |
+| --- | --- |
+| Archive | A page with `layout: archive`: every post grouped by year |
+| Landing page | A section's `_index.md` with `layout: landing`: its own text and table of contents, without the list of its pages |
+| Search | The `search` section (e.g. `content/search/_index.md`), with `[params.algolia]` set. Queries Algolia's REST API from a small script, no client library; the query is kept in `?q=`. Records need `url`, `title`, `subtitle`, `description`, `content` and `date` (Unix seconds) |
 
 ### Images
 

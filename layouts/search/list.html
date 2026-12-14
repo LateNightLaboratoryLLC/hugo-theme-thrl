@@ -1,0 +1,29 @@
+{{- /*
+  Site search with Algolia (the section at /search/). Needs [params.algolia] appId,
+  indexName and searchKey (the public search-only key); the index holds records with
+  url, title, subtitle, description, content and date (Unix seconds). The query is kept
+  in the address (?q=) so a search can be shared or bookmarked.
+*/ -}}
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" .Params.image "title" "Search" "subtitle" (.Params.subtitle | default (printf "Search %s" site.Title))) }}
+{{ end }}
+{{ define "main" }}
+{{- with site.Params.algolia }}
+<div class="search" data-app-id="{{ .appId }}" data-index="{{ .indexName }}" data-key="{{ .searchKey }}">
+  <form class="search-form" role="search" action="" method="get">
+    <label class="visually-hidden" for="search-input">Search</label>
+    <input id="search-input" class="search-input" type="search" name="q" placeholder="Search posts and guides" autocomplete="off" spellcheck="false">
+  </form>
+  <p class="search-status" role="status" aria-live="polite"></p>
+  <ol class="search-results"></ol>
+  <p class="search-credit"><a href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a></p>
+  <noscript><p>Search needs JavaScript. You can browse the <a href="{{ "/archive/" | relURL }}">archive</a> instead.</p></noscript>
+</div>
+{{- with resources.Get "js/search.js" }}
+  {{- $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{- else }}
+  {{- warnf "search: set [params.algolia] appId, indexName and searchKey to use the search page" }}
+{{- end }}
+{{ end }}

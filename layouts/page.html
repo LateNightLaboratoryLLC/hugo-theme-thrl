@@ -1,4 +1,5 @@
-{{- /* Standalone pages (about, resources, guides) */ -}}
+{{- /* Pages (about, guides), and any section with layout: page, such as a landing page
+       that is mostly its own text. Posts use post/single.html. */ -}}
 {{ define "hero" }}
   {{ partial "hero.html" (dict "page" . "image" .Params.image "title" .Title "subtitle" .Params.subtitle) }}
 {{ end }}
