@@ -1,3 +1,4 @@
+{{- /* Same on every page (site data only), so templates call it with partialCached */ -}}
 <aside class="sidebar">
   {{- with site.Params.author }}
   {{- $name := .name | default site.Title }}

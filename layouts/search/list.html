@@ -16,7 +16,13 @@
   </form>
   <p class="search-status" role="status" aria-live="polite"></p>
   <ol class="search-results"></ol>
-  <p class="search-credit"><a href="https://www.algolia.com/" target="_blank" rel="noopener">Search by Algolia</a></p>
+  {{- /* Algolia's free plan asks for its logo next to the results */}}
+  <p class="search-credit"><a href="https://www.algolia.com/" target="_blank" rel="noopener" aria-label="Search by Algolia">
+    {{- with resources.Get "logos/search-by-algolia.svg" }}
+      {{- $svg := replaceRE `<!--.*?-->\s*` "" .Content }}
+      {{- replace $svg "<svg " `<svg class="algolia-logo" aria-hidden="true" focusable="false" ` | safeHTML }}
+    {{- end -}}
+  </a></p>
   <noscript><p>Search needs JavaScript. You can browse the <a href="{{ "/archive/" | relURL }}">archive</a> instead.</p></noscript>
 </div>
 {{- with resources.Get "js/search.js" }}

@@ -12,7 +12,7 @@
   --notice-info: #0b62c4;
   --notice-note: #5a6570;
   --notice-tip: #1a7f37;
-  --notice-warning: #b35900;
+  --notice-warning: #9a4d00;
   --radius: 8px;
   --content: 46rem;
   --wide: 72rem;
@@ -149,6 +149,7 @@ main { padding-top: 2.5rem; padding-bottom: 3rem; }
 .prose h2 { font-size: 1.6rem; }
 .prose h3 { font-size: 1.3rem; }
 .heading-anchor { opacity: 0; text-decoration: none; color: var(--muted); font-weight: 400; margin-left: 0.25rem; }
+.heading-anchor::after { content: "#"; }
 :is(h2, h3, h4):hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.2rem; }
 .prose li + li { margin-top: 0.3rem; }
@@ -220,5 +221,8 @@ main { padding-top: 2.5rem; padding-bottom: 3rem; }
 .search-subtitle { margin: 0 0 0.35rem; font-weight: 600; color: var(--muted); }
 .search-snippet { margin: 0 0 0.35rem; }
 .search mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 0.1em; }
-.search-credit { font-size: 0.8rem; text-align: right; color: var(--muted); }
-.search-credit a { color: var(--muted); }
+.search-credit { text-align: right; margin: 0.5rem 0 0; }
+.search-credit a { display: inline-block; line-height: 0; }
+.algolia-logo { height: 1.1rem; width: auto; --algolia-text: #36395a; --algolia-brand: #003dff; }
+:root[data-theme="dark"] .algolia-logo { --algolia-text: #fff; --algolia-brand: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .algolia-logo { --algolia-text: #fff; --algolia-brand: #fff; } }

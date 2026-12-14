@@ -1,2 +1,3 @@
-{{- /* Headings get a link to themselves, shown on hover, for sharing a section */ -}}
-<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }} <a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a></h{{ .Level }}>
+{{- /* Headings get a link to themselves, shown on hover, for sharing a section. The "#"
+       is drawn by CSS, so it stays out of the page's plain text (search index, summaries). */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }} <a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section"></a></h{{ .Level }}>

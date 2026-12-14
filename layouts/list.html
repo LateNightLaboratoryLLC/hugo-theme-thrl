@@ -19,5 +19,5 @@
   {{ partial "pagination.html" . }}
   {{- end }}
 </div>
-{{ partial "sidebar.html" . }}
+{{ partialCached "sidebar.html" . }}
 {{ end }}
