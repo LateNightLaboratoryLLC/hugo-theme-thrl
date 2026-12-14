@@ -195,3 +195,13 @@ main { padding-top: 2.5rem; padding-bottom: 3rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Archive */
+.archive-year + .archive-year { margin-top: 2rem; }
+.archive-year h2 { font-size: 1.5rem; margin: 0 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.archive-year h2 .count { font-size: 0.9rem; font-weight: 400; margin-left: 0.4rem; }
+.archive-list { list-style: none; padding: 0; margin: 0; }
+.archive-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; padding: 0.35rem 0; }
+.archive-list time { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; padding-top: 0.1rem; }
+.archive-list a { text-decoration: none; }
+.archive-list a:hover { text-decoration: underline; }
