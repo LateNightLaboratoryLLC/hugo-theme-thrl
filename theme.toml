@@ -1,0 +1,12 @@
+name = "THRL"
+license = "MIT"
+licenselink = "https://github.com/LateNightLaboratoryLLC/hugo-theme-thrl/blob/main/LICENSE"
+description = "A small, fast blog theme for The Ham Radio Lab: light and dark modes, processed images, no CSS or JS framework."
+homepage = "https://github.com/LateNightLaboratoryLLC/hugo-theme-thrl"
+tags = ["blog", "dark mode", "responsive", "minimal"]
+features = ["dark mode", "table of contents", "image processing", "open graph", "json-ld"]
+min_version = "0.146.0"
+
+[author]
+  name = "Late Night Laboratory LLC"
+  homepage = "https://thehamradiolab.com"

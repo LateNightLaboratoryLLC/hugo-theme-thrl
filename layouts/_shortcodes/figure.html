@@ -1,0 +1,27 @@
+{{- /*
+  An image with an optional caption. Inside a gallery shortcode it becomes a grid tile.
+
+    {{< figure src="photo.jpg" caption="My caption" >}}
+
+  src: a file in the post's folder (or a path in assets/ or static/). link: a page to
+  open on click; on its own it's treated as the image (older posts). Also: alt
+  (defaults to caption), title, attr, attrlink, class, width.
+*/ -}}
+{{- $src := .Get "src" | default (.Get "link") -}}
+{{- if not $src }}{{ errorf "figure: no src in %s" .Position }}{{ end -}}
+{{- $img := partial "image.html" (dict "page" .Page "path" $src "size" 1200) -}}
+{{- $target := .Get "link" -}}
+{{- if or (not $target) (eq $target $src) }}{{ $target = (partial "image.html" (dict "page" .Page "path" $src "size" 2000)).url }}{{ end -}}
+{{- $alt := .Get "alt" | default (.Get "caption") | default "" -}}
+<figure class="figure{{ with .Get "class" }} {{ . }}{{ end }}"{{ with .Get "width" }} style="max-width:{{ . }}"{{ end }}>
+  <a href="{{ $target }}" aria-label="Open the full-size image">
+    <img src="{{ $img.url }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="{{ if $.Parent }}(min-width: 700px) 360px, 50vw{{ else }}(min-width: 800px) 760px, 100vw{{ end }}"{{ end }}{{ with $img.width }} width="{{ . }}" height="{{ $img.height }}"{{ end }} alt="{{ $alt }}" loading="lazy" decoding="async">
+  </a>
+  {{- if or (.Get "title") (.Get "caption") (.Get "attr") }}
+  <figcaption>
+    {{- with .Get "title" }}<strong>{{ . }}</strong> {{ end }}
+    {{- .Get "caption" -}}
+    {{- with .Get "attr" }} {{ with $.Get "attrlink" }}<a href="{{ . }}">{{ $.Get "attr" }}</a>{{ else }}{{ . }}{{ end }}{{ end -}}
+  </figcaption>
+  {{- end }}
+</figure>

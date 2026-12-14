@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  {{- with site.Params.author }}
+  {{- $name := .name | default site.Title }}
+  <section class="about">
+    {{- with .avatar }}{{ $a := partial "image.html" (dict "page" site.Home "path" . "size" 240) }}<img class="avatar" src="{{ $a.url }}" alt="{{ $name }}" width="120" height="120">{{ end }}
+    {{- with .bio }}<p>{{ . }}</p>{{ end }}
+    {{ partial "social-links.html" $ }}
+  </section>
+  {{- end }}
+  {{- with site.Taxonomies.categories }}
+  <section>
+    <h2 class="sidebar-heading">Categories</h2>
+    <ul class="term-list">
+      {{- range .Alphabetical }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- with site.Taxonomies.tags }}
+  {{- $min := site.Params.featuredTagMinPosts | default 3 }}
+  <section>
+    <h2 class="sidebar-heading">Featured tags</h2>
+    <ul class="tag-list">
+      {{- range .ByCount }}{{ if ge .Count $min }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>{{ end }}{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+</aside>

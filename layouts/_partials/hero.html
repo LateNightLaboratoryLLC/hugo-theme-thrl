@@ -1,0 +1,15 @@
+{{- /* Banner with a background image and a heading. Takes: page, image (path), title,
+       subtitle, and optionally meta (HTML shown under the subtitle) and tags. */ -}}
+{{- $img := partial "image.html" (dict "page" .page "path" (.image | default site.Params.banner) "size" 1920) -}}
+<div class="hero"{{ with $img.url }} style="background-image:url('{{ . }}')"{{ end }}>
+  <div class="hero-inner container">
+    {{- with .tags }}
+    <ul class="hero-tags">
+      {{- range . }}<li><a href="{{ (site.GetPage (printf "/tags/%s" (. | urlize))).RelPermalink }}">{{ . }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+    <h1>{{ .title }}</h1>
+    {{- with .subtitle }}<p class="hero-subtitle">{{ . }}</p>{{ end }}
+    {{- with .meta }}<p class="hero-meta">{{ . }}</p>{{ end }}
+  </div>
+</div>

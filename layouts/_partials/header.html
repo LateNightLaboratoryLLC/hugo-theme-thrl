@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <button class="icon-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      {{ partial "icon.html" "bars" }}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+        {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      {{- with site.Params.searchPage }}
+      <a class="icon-button" href="{{ . | relURL }}" aria-label="Search">{{ partial "icon.html" "magnifying-glass" }}</a>
+      {{- end }}
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch between light and dark">
+        <span class="when-light">{{ partial "icon.html" "moon" }}</span>
+        <span class="when-dark">{{ partial "icon.html" "sun" }}</span>
+      </button>
+    </div>
+  </div>
+</header>

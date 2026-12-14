@@ -1,0 +1,67 @@
+{{- /*
+  Search and sharing metadata. Description: the page's description, else its summary
+  (for a post), else the site's. Share image: the page's thumbnail or image (a file in
+  its folder or assets/, resized to a 1200 px JPEG), else params.shareImage.
+*/ -}}
+{{- $desc := .Description | default (cond .IsPage (.Summary | plainify | truncate 160) "") | default site.Params.description -}}
+{{- $desc = $desc | plainify | strings.TrimSpace -}}
+{{- $imgPath := .Params.thumbnail | default .Params.image | default site.Params.shareImage -}}
+{{- $img := dict -}}
+{{- with $imgPath }}{{ $img = partial "image.html" (dict "page" $ "path" . "size" 1200 "format" "jpg") }}{{ end -}}
+{{- $isPost := and .IsPage (eq .Type "post") -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if partial "noindex.html" . }}
+<meta name="robots" content="{{ cond (.Param "robotsdisallow") "noindex, nofollow, noarchive" "noindex, follow" }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ site.Language.Locale | default "en_US" | replaceRE "-" "_" }}">
+{{- if $isPost }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if ne .Lastmod .Date }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- else }}
+<meta property="og:type" content="website">
+{{- end }}
+{{- with $img.abs }}
+<meta property="og:image" content="{{ . }}">
+{{- with $img.width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+{{- with $img.height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ . }}">
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with site.Params.social.twitter }}
+<meta name="twitter:site" content="@{{ path.Base (strings.TrimSuffix "/" .) }}">
+{{- end }}
+{{- /* Structured data: a BlogPosting for posts, a WebSite for the home page */}}
+{{- if $isPost }}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" .Permalink
+    "url" .Permalink
+    "author" (dict "@type" "Person" "name" (.Params.author | default site.Params.author.name | default site.Title))
+    "publisher" (dict "@type" "Organization" "name" (site.Params.publisher | default site.Title) "url" site.Home.Permalink)
+  }}
+  {{- with $img.abs }}{{ $ld = merge $ld (dict "image" .) }}{{ end }}
+  {{- with .Params.tags }}{{ $ld = merge $ld (dict "keywords" (delimit . ", ")) }}{{ end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" $desc | jsonify | safeJS }}</script>
+{{- end }}

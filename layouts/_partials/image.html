@@ -1,0 +1,40 @@
+{{- /*
+  Finds an image and returns a dict: url (site-relative), abs (full URL), and for a
+  processed image width, height and srcset.
+
+  Looks in the page's folder first, then assets/. Such an image is scaled down so its
+  longer side is at most "size" pixels and converted to "format" (webp unless given; a
+  PNG stays PNG so screenshot text stays sharp), with a content hash in its file name.
+  srcset adds smaller copies (480 and 800 px wide) for phones. SVG and GIF are used as
+  they are. A path found in neither place is a file in static/; if it isn't there
+  either, the build warns (and fails with --panicOnWarning).
+
+    partial "image.html" (dict "page" . "path" .Params.image "size" 1920)
+*/ -}}
+{{- $path := strings.TrimPrefix "/" .path -}}
+{{- $res := .page.Resources.Get $path -}}
+{{- if not $res }}{{ $res = resources.Get $path }}{{ end -}}
+{{- if and (not $res) (not (os.FileExists (path.Join "static" $path))) -}}
+  {{- warnf "image %q (on %s) not found in the page's folder, assets/ or static/" $path .page.RelPermalink -}}
+{{- end -}}
+{{- $out := dict "url" ($path | relURL) "abs" ($path | absURL) -}}
+{{- with $res -}}
+  {{- if and (eq .MediaType.MainType "image") (not (in (slice "svg" "gif") .MediaType.SubType)) -}}
+    {{- $format := $.format | default (cond (eq .MediaType.SubType "png") "png" "webp") -}}
+    {{- $q := printf "%s q75" $format -}}
+    {{- $img := . -}}
+    {{- if or (gt .Width $.size) (gt .Height $.size) }}{{ $img = .Process (printf "fit %dx%d %s" $.size $.size $q) }}{{ else }}{{ $img = .Process $q }}{{ end -}}
+    {{- $set := slice -}}
+    {{- range slice 480 800 -}}
+      {{- if lt . $img.Width -}}
+        {{- $s := $res.Process (printf "resize %dx %s" . $q) -}}
+        {{- $set = $set | append (printf "%s %dw" $s.RelPermalink $s.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+    {{- $out = dict "url" $img.RelPermalink "abs" $img.Permalink "width" $img.Width "height" $img.Height "srcset" (delimit $set ", ") -}}
+  {{- else -}}
+    {{- $out = dict "url" .RelPermalink "abs" .Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

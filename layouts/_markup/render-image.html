@@ -1,0 +1,8 @@
+{{- /* Markdown images, ![alt](photo.jpg "optional caption"): resized like figure images. A
+       caption makes it a figure. Remote images (http...) are used as they are. */ -}}
+{{- $img := dict "url" .Destination -}}
+{{- if not (strings.HasPrefix .Destination "http") }}{{ $img = partial "image.html" (dict "page" .Page "path" .Destination "size" 1200) }}{{ end -}}
+{{- $tag := "" -}}
+{{- if .Title }}<figure class="figure">{{ end -}}
+<img src="{{ $img.url }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="(min-width: 800px) 760px, 100vw"{{ end }}{{ with $img.width }} width="{{ . }}" height="{{ $img.height }}"{{ end }} alt="{{ .PlainText }}" loading="lazy" decoding="async">
+{{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}

@@ -1,0 +1,23 @@
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" .Params.image "title" .Title "subtitle" .Params.subtitle "tags" .Params.tags "meta" (partial "post-meta.html" . | safeHTML)) }}
+{{ end }}
+{{ define "mainClass" }}container with-toc{{ end }}
+{{ define "main" }}
+<article class="prose">
+  {{ .Content }}
+  {{- with .GetTerms "categories" }}
+  <p class="post-terms">{{ partial "icon.html" "folder" }}
+    {{- range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+  </p>
+  {{- end }}
+  {{ partial "post-end.html" . }}
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="post-nav" aria-label="More posts">
+    {{- /* Posts are sorted newest first, so PrevInSection is the older post */}}
+    {{- with .PrevInSection }}<a class="post-nav-prev" href="{{ .RelPermalink }}"><span>&larr; Previous post</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a class="post-nav-next" href="{{ .RelPermalink }}"><span>Next post &rarr;</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ partial "toc.html" . }}
+{{ end }}

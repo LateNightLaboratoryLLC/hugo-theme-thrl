@@ -1,0 +1,23 @@
+{{- /* Sections, taxonomies (all tags) and terms (one tag) */ -}}
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" .Params.image "title" .Title "subtitle" (.Params.subtitle | default .Description)) }}
+{{ end }}
+{{ define "mainClass" }}container with-sidebar{{ end }}
+{{ define "main" }}
+<div class="post-list">
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if eq .Kind "taxonomy" }}
+  <ul class="tag-list tag-list-large">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  {{- range (.Paginate .Pages).Pages }}
+  {{ partial "post-card.html" . }}
+  {{- end }}
+  {{ partial "pagination.html" . }}
+  {{- end }}
+</div>
+{{ partial "sidebar.html" . }}
+{{ end }}

@@ -1,0 +1,11 @@
+{{- /* Standalone pages (about, resources, guides) */ -}}
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" .Params.image "title" .Title "subtitle" .Params.subtitle) }}
+{{ end }}
+{{ define "mainClass" }}container with-toc{{ end }}
+{{ define "main" }}
+<article class="prose">
+  {{ .Content }}
+</article>
+{{ partial "toc.html" . }}
+{{ end }}

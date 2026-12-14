@@ -1,0 +1,5 @@
+{{- /* Returns true for pages kept out of search results and the sitemap: pages with
+       robotsdisallow, and list pages of the taxonomies in params.noindexTaxonomies. */ -}}
+{{- $noindex := .Param "robotsdisallow" | default false -}}
+{{- if and (in (slice "taxonomy" "term") .Kind) (in (site.Params.noindexTaxonomies | default slice) .Data.Plural) }}{{ $noindex = true }}{{ end -}}
+{{- return $noindex -}}

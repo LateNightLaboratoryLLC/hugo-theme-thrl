@@ -1,0 +1,26 @@
+{{- /* Links from params.social, in this order. Each value is a URL (email: an address; rss: true) */ -}}
+{{- $s := site.Params.social -}}
+{{- $networks := slice
+  (dict "key" "email" "icon" "envelope" "label" "Email")
+  (dict "key" "twitter" "icon" "x-twitter" "label" "X")
+  (dict "key" "bluesky" "icon" "bluesky" "label" "Bluesky")
+  (dict "key" "mastodon" "icon" "mastodon" "label" "Mastodon")
+  (dict "key" "threads" "icon" "threads" "label" "Threads")
+  (dict "key" "instagram" "icon" "instagram" "label" "Instagram")
+  (dict "key" "github" "icon" "github" "label" "GitHub")
+-}}
+{{- with $s }}
+<ul class="social-links">
+  {{- range $n := $networks }}
+  {{- with index $s $n.key }}
+  {{- $href := cond (eq $n.key "email") (printf "mailto:%s" .) . }}
+  <li><a href="{{ $href }}"{{ if ne $n.key "email" }} rel="me noopener" target="_blank"{{ end }} aria-label="{{ $n.label }}">{{ partial "icon.html" $n.icon }}</a></li>
+  {{- end }}
+  {{- end }}
+  {{- if $s.rss }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <li><a href="{{ .RelPermalink }}" aria-label="RSS feed">{{ partial "icon.html" "rss" }}</a></li>
+  {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

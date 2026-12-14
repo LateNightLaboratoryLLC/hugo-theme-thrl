@@ -1,0 +1,29 @@
+{{- /*
+  Blockquotes, and callouts written as alerts (GitHub and Obsidian syntax):
+
+    > [!WARNING]
+    > Unplug the radio first.
+
+  Types with an icon: note, info, tip, warning, important, caution. Any other type is
+  drawn like a note. An optional title follows the type: > [!TIP] Before you start
+*/ -}}
+{{- if eq .Type "alert" -}}
+{{- $type := lower .AlertType -}}
+{{- $types := dict
+  "note" (dict "icon" "pen" "label" "Note")
+  "info" (dict "icon" "circle-info" "label" "Info")
+  "tip" (dict "icon" "lightbulb" "label" "Tip")
+  "important" (dict "icon" "circle-info" "label" "Important")
+  "warning" (dict "icon" "triangle-exclamation" "label" "Warning")
+  "caution" (dict "icon" "triangle-exclamation" "label" "Caution")
+-}}
+{{- $t := index $types $type | default (dict "icon" "pen" "label" (title $type)) -}}
+<aside class="notice notice-{{ $type }}" role="note">
+  <p class="notice-title">{{ partial "icon.html" $t.icon }} {{ with .AlertTitle }}{{ . }}{{ else }}{{ $t.label }}{{ end }}</p>
+  {{ .Text }}
+</aside>
+{{- else -}}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end -}}

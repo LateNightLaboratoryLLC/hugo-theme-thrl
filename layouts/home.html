@@ -1,0 +1,15 @@
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "title" site.Title "subtitle" site.Params.slogan) }}
+{{ end }}
+{{ define "mainClass" }}container with-sidebar{{ end }}
+{{ define "main" }}
+<div class="post-list">
+  {{- $pages := where site.RegularPages "Type" "in" (site.Params.mainSections | default (slice "post")) }}
+  {{- $paginator := .Paginate $pages }}
+  {{- range $paginator.Pages }}
+  {{ partial "post-card.html" . }}
+  {{- end }}
+  {{ partial "pagination.html" . }}
+</div>
+{{ partial "sidebar.html" . }}
+{{ end }}

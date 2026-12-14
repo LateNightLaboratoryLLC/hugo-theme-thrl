@@ -1,0 +1,9 @@
+# Theme defaults. A site's own config overrides any of these.
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"   # current layout structure: _partials/, _shortcodes/, _markup/, home.html
+
+[params]
+  # Kinds of page kept out of search results (noindex, follow) and out of the sitemap,
+  # e.g. ["tags"]. Pages can also set robotsdisallow: true.
+  noindexTaxonomies = []

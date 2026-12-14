@@ -1,0 +1,9 @@
+{{- with .Paginator }}
+{{- if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="Pages">
+  {{- with .Prev }}<a href="{{ .URL }}" rel="prev">&larr; Newer posts</a>{{ else }}<span></span>{{ end }}
+  <span class="pagination-count">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+  {{- with .Next }}<a href="{{ .URL }}" rel="next">Older posts &rarr;</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}
+{{- end }}

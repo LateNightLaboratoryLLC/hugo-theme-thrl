@@ -1,0 +1,8 @@
+{{ define "hero" }}
+  {{ partial "hero.html" (dict "page" . "image" site.Params.image404 "title" "Page not found" "subtitle" "The page you're looking for isn't here.") }}
+{{ end }}
+{{ define "main" }}
+<div class="prose">
+  <p>It may have moved, or the address may have a typo. Try the <a href="{{ site.Home.RelPermalink }}">home page</a>{{ with site.Params.searchPage }} or <a href="{{ . | relURL }}">search</a>{{ end }}.</p>
+</div>
+{{ end }}

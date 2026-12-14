@@ -1,0 +1,15 @@
+{{- /*
+  A callout box. Prefer Markdown alerts (> [!WARNING], see _markup/render-blockquote.html);
+  this shortcode is for content written for other themes. Use the {{< >}} form:
+
+    {{< notice warning >}}Unplug the radio first.{{< /notice >}}
+
+  Type: info, note, tip or warning.
+*/ -}}
+{{- $type := .Get 0 | default "note" -}}
+{{- $types := dict "info" (dict "icon" "circle-info" "label" "Info") "note" (dict "icon" "pen" "label" "Note") "tip" (dict "icon" "lightbulb" "label" "Tip") "warning" (dict "icon" "triangle-exclamation" "label" "Warning") -}}
+{{- $t := index $types $type | default (index $types "note") -}}
+<aside class="notice notice-{{ $type }}" role="note">
+  <p class="notice-title">{{ partial "icon.html" $t.icon }} {{ $t.label }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

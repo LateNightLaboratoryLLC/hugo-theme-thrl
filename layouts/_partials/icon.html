@@ -1,0 +1,13 @@
+{{- /*
+  Inline SVG icon from assets/icons/<name>.svg (Font Awesome Free 6, CC BY 4.0).
+  Decorative: hidden from screen readers, so give the link or button its own label.
+
+    {{ partial "icon.html" "rss" }}
+*/ -}}
+{{- $name := . -}}
+{{- with resources.Get (printf "icons/%s.svg" $name) -}}
+  {{- $svg := replaceRE `<!--.*?-->` "" .Content -}}
+  {{- replace $svg "<svg " `<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ` | safeHTML -}}
+{{- else -}}
+  {{- errorf "icon: no assets/icons/%s.svg" $name -}}
+{{- end -}}

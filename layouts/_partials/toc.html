@@ -1,0 +1,7 @@
+{{- /* Table of contents, unless the page sets showtoc: false or has fewer than two headings */ -}}
+{{- if and (ne (.Param "showtoc") false) (gt (len (findRE `<li>` .TableOfContents)) 1) }}
+<details class="toc" open>
+  <summary>Table of contents</summary>
+  {{ .TableOfContents }}
+</details>
+{{- end }}

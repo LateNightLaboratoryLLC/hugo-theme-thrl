@@ -1,0 +1,6 @@
+<article class="post-card">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{- with .Params.subtitle }}<p class="post-card-subtitle">{{ . }}</p>{{ end }}
+  <p class="post-card-summary">{{ .Description | default (.Summary | plainify | truncate 220) }}</p>
+  <p class="post-meta">{{ partial "post-meta.html" . }}</p>
+</article>

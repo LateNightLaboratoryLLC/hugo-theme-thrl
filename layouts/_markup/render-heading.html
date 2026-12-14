@@ -1,0 +1,2 @@
+{{- /* Headings get a link to themselves, shown on hover, for sharing a section */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }} <a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a></h{{ .Level }}>
