@@ -32,6 +32,10 @@ theme = "hugo-theme-thrl"
     name = "About"
     pageRef = "/about"
     weight = 10
+  [[menus.footer]]   # optional: small links above the copyright line
+    name = "Disclaimer"
+    pageRef = "/disclaimer"
+    weight = 10
 
 [markup.tableOfContents]
   startLevel = 2
