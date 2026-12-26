@@ -8,6 +8,7 @@
     {{ partial "social-links.html" $ }}
   </section>
   {{- end }}
+  {{- partial "sidebar-widgets.html" . }}
   {{- with site.Taxonomies.categories }}
   <section>
     <h2 class="sidebar-heading">Categories</h2>

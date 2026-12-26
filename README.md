@@ -135,6 +135,7 @@ Add these files to the site's `layouts/_partials/` (or `layouts/partials/`) to e
 
 - `head-end.html`: tags at the end of `<head>`
 - `post-end.html`: after a post's body, e.g. comments or a tip jar
+- `sidebar-widgets.html`: sections in the sidebar, after the author. Use `<section>` with an `<h2 class="sidebar-heading">`; the sidebar is cached (`partialCached`), so the content must be the same on every page
 
 ## License
 
