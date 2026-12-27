@@ -3,7 +3,7 @@
 A small, fast Hugo theme for [The Ham Radio Lab](https://thehamradiolab.com), built on Hugo's own features with no CSS or JavaScript framework.
 
 - Light and dark modes: follows the system setting, with a toggle that remembers the reader's choice
-- One stylesheet with CSS variables, and one small script, both minified and fingerprinted with Hugo Pipes. Site stylesheets listed in `customCSS` are fingerprinted too when they live in the site's `assets/`, so browsers never keep a stale copy.
+- One stylesheet with CSS variables, and one small script (plus one more on the search page), all minified and fingerprinted with Hugo Pipes. Site stylesheets listed in `customCSS` are fingerprinted too when they live in the site's `assets/`, so browsers never keep a stale copy.
 - Images from page bundles resized to WebP with `srcset`, `width`/`height` and lazy loading, for figures, Markdown images, header banners and share cards
 - Open Graph, Twitter card and JSON-LD (`BlogPosting`, `WebSite`) metadata with full canonical URLs
 - Table of contents beside posts on wide screens, above them on phones
@@ -58,6 +58,7 @@ theme = "hugo-theme-thrl"
   sitemapExcludeSections = ["search"]
   featuredTagMinPosts = 3            # tags on at least this many posts appear in the sidebar
   copyrightHolder = "Example LLC"
+  publisher = "Example LLC"          # optional: publisher in the JSON-LD metadata, else the site title
   customCSS = ["css/extra.css"]      # extra stylesheets: assets/ (fingerprinted) or static/
 
   [params.author]
@@ -99,7 +100,7 @@ Front matter the theme reads:
 | `author` | Post author, else `params.author.name` |
 | `tags`, `categories` | Shown on posts; categories and featured tags in the sidebar |
 | `showtoc` | `false` hides the table of contents |
-| `robotsdisallow` | `true` adds `noindex` and leaves the page out of the sitemap |
+| `robotsdisallow` | `true` adds `noindex, nofollow` and leaves the page out of the sitemap |
 
 Posts are the pages in `mainSections`; they use `layouts/post/single.html` when the section is named `post`.
 
