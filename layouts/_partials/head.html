@@ -8,8 +8,15 @@
   {{- $css := . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- end }}
+{{- /* customCSS: a file in the site's assets/ is minified and fingerprinted, so a change gets
+       a new address and browsers never keep a stale copy; a file in static/ is linked as it is */}}
 {{- range site.Params.customCSS }}
+  {{- with resources.Get . }}
+    {{- $css := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- else }}
 <link rel="stylesheet" href="{{ . | relURL }}">
+  {{- end }}
 {{- end }}
 {{- with resources.Get "js/main.js" }}
   {{- $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
