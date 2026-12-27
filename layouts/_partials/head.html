@@ -26,7 +26,16 @@
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
 {{- with site.Params.favicon }}
-<link rel="icon" href="{{ . | relURL }}">
+<link rel="icon" href="{{ . | relURL }}" sizes="any">
+{{- end }}
+{{- with site.Params.faviconSVG }}
+<link rel="icon" href="{{ . | relURL }}" type="image/svg+xml">
+{{- end }}
+{{- with site.Params.appleTouchIcon }}
+<link rel="apple-touch-icon" href="{{ . | relURL }}">
+{{- end }}
+{{- with site.Params.themeColor }}
+<meta name="theme-color" content="{{ . }}">
 {{- end }}
 {{- if hugo.IsProduction }}
   {{- partial "google_analytics.html" . }}

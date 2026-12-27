@@ -44,10 +44,14 @@ theme = "hugo-theme-thrl"
 [params]
   description = "Shown in search results when a page has no description"
   slogan = "Shown under the site title on the home page"
-  banner = "img/banner.jpg"          # home page and default header image
+  banner = "img/banner.jpg"          # home page and default header image (wide, about 6:1; in assets/ it is
+                                     # kept up to 3200 px wide; set --hero-banner-overlay in CSS to change its tint)
   shareImage = "img/social-card.png" # share image for pages without their own
   image404 = "img/404.jpg"
   favicon = "favicon.ico"
+  faviconSVG = "favicon.svg"         # optional: sharp icon for browsers that take SVG
+  appleTouchIcon = "apple-touch-icon.png"   # optional: 180×180 home-screen icon
+  themeColor = "#0e162a"             # optional: browser toolbar color on phones
   searchPage = "/search/"            # adds a search button to the header
   mainSections = ["post"]            # sections listed on the home page
   noindexTaxonomies = ["tags"]       # these list pages get noindex and stay out of the sitemap

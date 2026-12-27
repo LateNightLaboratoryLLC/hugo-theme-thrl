@@ -76,6 +76,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Hero banner */
 .hero { background: #1d2329 center / cover no-repeat; color: #fff; position: relative; }
 .hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-overlay); }
+.hero-default::before { background: var(--hero-banner-overlay, var(--hero-overlay)); }
 .hero-inner { position: relative; padding-block: 4.5rem 4rem; max-width: calc(var(--content) + 2.5rem); text-align: center; }
 .hero h1 { font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 0.5rem; text-wrap: balance; overflow-wrap: break-word; }
 .hero-subtitle { font-size: 1.2rem; margin: 0; opacity: 0.95; text-wrap: balance; }

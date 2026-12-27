@@ -1,7 +1,10 @@
 {{- /* Banner with a background image and a heading. Takes: page, image (path), title,
        subtitle, and optionally meta (HTML shown under the subtitle) and tags. */ -}}
-{{- $img := partial "image.html" (dict "page" .page "path" (.image | default site.Params.banner) "size" 1920) -}}
-<div class="hero"{{ with $img.url }} style="background-image:url('{{ . }}')"{{ end }}>
+{{- /* The site's default banner is drawn for this wide strip, so it is kept larger (sharp on
+       high-density screens) and gets its own overlay, --hero-banner-overlay, when the site sets one */ -}}
+{{- $default := not .image -}}
+{{- $img := partial "image.html" (dict "page" .page "path" (.image | default site.Params.banner) "size" (cond $default 3200 1920) "format" (cond $default "webp" "")) -}}
+<div class="hero{{ if $default }} hero-default{{ end }}"{{ with $img.url }} style="background-image:url('{{ . }}')"{{ end }}>
   <div class="hero-inner container">
     {{- with .tags }}
     <ul class="hero-tags">
